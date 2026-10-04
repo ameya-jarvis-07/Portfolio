@@ -5,7 +5,7 @@ import { getPortfolioData } from '../api/portfolio/route';
 import DashboardWrapper from './DashboardWrapper';
 
 export default async function CMSDashboardPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const sessionCookie = cookieStore.get('admin_session');
   const token = sessionCookie ? sessionCookie.value : null;
 

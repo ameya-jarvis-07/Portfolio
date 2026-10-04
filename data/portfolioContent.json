@@ -1,6 +1,6 @@
 {
   "site": {
-    "brand": "JARVIS NEW",
+    "brand": "JARVIS TEST",
     "ownerName": "Ameya Ramteke",
     "role": "AI · Data · Web"
   },
@@ -9,8 +9,8 @@
     "name": "Ameya Ramteke",
     "title": "AI & DS Engineer",
     "subtitle": "Building intelligent solutions with Python, Machine Learning, and Cloud Architecture.",
-    "image": "/Assets/image.webp",
-    "resumeUrl": "/Assets/Resume.pdf",
+    "image": "https://mgidpazfakdbrxrqkvdq.supabase.co/storage/v1/object/public/portfolio-assets/image.webp",
+    "resumeUrl": "https://mgidpazfakdbrxrqkvdq.supabase.co/storage/v1/object/public/portfolio-assets/Resume.pdf",
     "buttons": {
       "primaryLabel": "View Projects",
       "secondaryLabel": "Download Resume"
@@ -58,25 +58,29 @@
         "id": "skill-python",
         "label": "Python & AI/ML",
         "value": 90,
-        "color": "cyan"
+        "color": "cyan",
+        "deleted": false
       },
       {
         "id": "skill-data",
         "label": "Data Analysis (SQL/EDA)",
         "value": 85,
-        "color": "purple"
+        "color": "purple",
+        "deleted": false
       },
       {
         "id": "skill-web",
         "label": "Web Dev (HTML/CSS/JS)",
         "value": 80,
-        "color": "pink"
+        "color": "pink",
+        "deleted": false
       },
       {
         "id": "skill-cloud",
         "label": "Cloud Architecture",
         "value": 75,
-        "color": "yellow"
+        "color": "yellow",
+        "deleted": false
       }
     ],
     "education": [
@@ -84,43 +88,52 @@
         "id": "edu-degree",
         "title": "B. Tech in AI & Data Science",
         "place": "Anjuman College of Engineering & Technology",
-        "status": "Pursuing"
+        "status": "Pursuing",
+        "deleted": false
       },
       {
         "id": "edu-school",
         "title": "HSC & SSC",
         "place": "Sandipani School / Essence International School",
-        "status": ""
+        "status": "",
+        "deleted": false
       }
     ],
     "certifications": [
       {
         "id": "cert-tata",
-        "label": "GenAI Powered Data Analytics (TATA)"
+        "label": "GenAI Powered Data Analytics (TATA)",
+        "deleted": false
       },
       {
         "id": "cert-deloitte",
-        "label": "Data Analytics Job Simulation (Deloitte)"
+        "label": "Data Analytics Job Simulation (Deloitte)",
+        "deleted": false
       },
       {
         "id": "cert-aws",
-        "label": "Solutions Architecture (AWS)"
+        "label": "Solutions Architecture (AWS)",
+        "deleted": false
       },
       {
         "id": "cert-git",
-        "label": "Git & GitHub Workshop (ACET)"
+        "label": "Git & GitHub Workshop (ACET)",
+        "deleted": false
       },
       {
         "id": "cert-sql",
-        "label": "SQL and Relational Databases 101 (Cognitive Class)"
+        "label": "SQL and Relational Databases 101 (Cognitive Class)",
+        "deleted": false
       },
       {
         "id": "cert-prompt",
-        "label": "Prompt Engineering for Everyone (Cognitive Class)"
+        "label": "Prompt Engineering for Everyone (Cognitive Class)",
+        "deleted": false
       },
       {
         "id": "cert-claude",
-        "label": "Claude 101 (Anthropic)"
+        "label": "Claude 101 (Anthropic)",
+        "deleted": false
       }
     ]
   },
@@ -136,7 +149,8 @@
       "accent": "cyan",
       "iconKey": "file-text",
       "link": "https://github.com/ameya-jarvis-07/Resume-Checker",
-      "image": ""
+      "image": "",
+      "deleted": false
     },
     {
       "id": "project-crime-analysis",
@@ -149,7 +163,8 @@
       "accent": "purple",
       "iconKey": "bar-chart",
       "link": "https://github.com/ameya-jarvis-07/Crime-Analysis-Demo",
-      "image": ""
+      "image": "",
+      "deleted": false
     },
     {
       "id": "project-account-management",
@@ -162,7 +177,8 @@
       "accent": "green",
       "iconKey": "users",
       "link": "https://github.com/ameya-jarvis-07/Account-Management-System",
-      "image": ""
+      "image": "",
+      "deleted": false
     },
     {
       "id": "project-hunger-bridge",
@@ -175,7 +191,8 @@
       "accent": "yellow",
       "iconKey": "heart",
       "link": "https://github.com/ameya-jarvis-07/Hunger-Bridge",
-      "image": ""
+      "image": "",
+      "deleted": false
     },
     {
       "id": "project-solar-explorer",
@@ -188,7 +205,8 @@
       "accent": "orange",
       "iconKey": "sun",
       "link": "https://ameya-jarvis-07.github.io/Solar-Explorer/",
-      "image": ""
+      "image": "",
+      "deleted": false
     },
     {
       "id": "project-neuronet",
@@ -201,7 +219,8 @@
       "accent": "blue",
       "iconKey": "book-open",
       "link": "https://neuronet.co.in",
-      "image": ""
+      "image": "",
+      "deleted": false
     }
   ],
   "contact": {
@@ -214,28 +233,32 @@
         "iconKey": "linkedin",
         "title": "LinkedIn",
         "text": "ameya-ramteke",
-        "href": "https://www.linkedin.com/in/ameya-ramteke"
+        "href": "https://www.linkedin.com/in/ameya-ramteke",
+        "deleted": false
       },
       {
         "id": "contact-email",
         "iconKey": "mail",
         "title": "Email Me",
         "text": "ameyaramteke07.work@gmail.com",
-        "href": "mailto:ameyaramteke07.work@gmail.com"
+        "href": "mailto:ameyaramteke07.work@gmail.com",
+        "deleted": false
       },
       {
         "id": "contact-phone",
         "iconKey": "phone",
         "title": "Call Me",
         "text": "+91 9422651580",
-        "href": "tel:+919422651580"
+        "href": "tel:+919422651580",
+        "deleted": false
       },
       {
         "id": "contact-location",
         "iconKey": "map-pin",
         "title": "Location",
         "text": "Nagpur, India (440023)",
-        "href": "#contact"
+        "href": "#contact",
+        "deleted": false
       }
     ],
     "emailjs": {
@@ -252,27 +275,32 @@
       {
         "id": "footer-home",
         "label": "Home",
-        "href": "#home"
+        "href": "#home",
+        "deleted": false
       },
       {
         "id": "footer-about",
         "label": "About",
-        "href": "#about"
+        "href": "#about",
+        "deleted": false
       },
       {
         "id": "footer-projects",
         "label": "Projects",
-        "href": "#projects"
+        "href": "#projects",
+        "deleted": false
       },
       {
         "id": "footer-contact",
         "label": "Contact",
-        "href": "#contact"
+        "href": "#contact",
+        "deleted": false
       },
       {
         "id": "footer-resume",
         "label": "Resume",
-        "href": "/Assets/Resume.pdf"
+        "href": "https://mgidpazfakdbrxrqkvdq.supabase.co/storage/v1/object/public/portfolio-assets/Resume.pdf",
+        "deleted": false
       }
     ],
     "socialLinks": [
@@ -280,25 +308,29 @@
         "id": "social-email",
         "iconKey": "mail",
         "label": "Email",
-        "href": "mailto:ameyaramteke07.work@gmail.com"
+        "href": "mailto:ameyaramteke07.work@gmail.com",
+        "deleted": false
       },
       {
         "id": "social-github",
         "iconKey": "github",
         "label": "GitHub",
-        "href": "https://github.com/ameya-jarvis-07"
+        "href": "https://github.com/ameya-jarvis-07",
+        "deleted": false
       },
       {
         "id": "social-linkedin",
         "iconKey": "linkedin",
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/in/ameya-jarvis-07/"
+        "href": "https://www.linkedin.com/in/ameya-jarvis-07/",
+        "deleted": false
       },
       {
         "id": "social-linktree",
         "iconKey": "external-link",
         "label": "LinkTree",
-        "href": "https://linktr.ee/ameya_jarvis"
+        "href": "https://linktr.ee/ameya_jarvis",
+        "deleted": false
       }
     ]
   }

@@ -3,6 +3,11 @@ import fs from 'fs/promises';
 import path from 'path';
 import { createDefaultPortfolioContent } from '../../../src/data/portfolioContent';
 import { isAuthenticatedRequest } from '../auth/crypto';
+import {
+  isSupabaseConfigured,
+  fetchFullPortfolioFromSupabase,
+  saveFullPortfolioToSupabase,
+} from '../../../src/lib/supabaseClient';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const CONTENT_FILE = path.join(DATA_DIR, 'portfolioContent.json');
@@ -23,6 +28,19 @@ export async function getPortfolioData() {
     resumeUrl: '/Assets/Resume.pdf'
   });
 
+  // 1. If Supabase is configured, try fetching normalized data from Supabase tables
+  if (isSupabaseConfigured()) {
+    try {
+      const supabaseData = await fetchFullPortfolioFromSupabase();
+      if (supabaseData && supabaseData.site && supabaseData.hero) {
+        return supabaseData;
+      }
+    } catch (supabaseError) {
+      console.warn('Failed to load from Supabase, attempting fallback:', supabaseError.message);
+    }
+  }
+
+  // 2. Fallback to local cached JSON
   let localData;
   try {
     const raw = await fs.readFile(CONTENT_FILE, 'utf-8');
@@ -31,6 +49,7 @@ export async function getPortfolioData() {
     localData = defaults;
   }
 
+  // 3. Fallback to Vercel KV if configured
   if (useKV) {
     try {
       const res = await fetch(`${process.env.KV_REST_API_URL}/get/portfolio_content`, {
@@ -89,6 +108,16 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Invalid payload structure' }, { status: 400 });
     }
 
+    // 1. Save to Supabase if configured
+    if (isSupabaseConfigured()) {
+      try {
+        await saveFullPortfolioToSupabase(payload);
+      } catch (sbErr) {
+        console.error('Failed to save to Supabase:', sbErr);
+      }
+    }
+
+    // 2. Save to Vercel KV if configured
     if (useKV) {
       const res = await fetch(`${process.env.KV_REST_API_URL}/set/portfolio_content`, {
         method: 'POST',
@@ -104,6 +133,7 @@ export async function POST(request) {
       return NextResponse.json(payload);
     }
 
+    // 3. Save to local fallback file
     await ensureDataDir();
     await fs.writeFile(CONTENT_FILE, JSON.stringify(payload, null, 2), 'utf-8');
     return NextResponse.json(payload);
@@ -111,3 +141,4 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Failed to save portfolio data: ' + error.message }, { status: 500 });
   }
 }
+
