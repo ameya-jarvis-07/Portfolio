@@ -70,7 +70,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   margin: 0;
 }
 
@@ -975,13 +974,99 @@ a {
   margin-top: 22px;
 }
 
-.contact__submit-row p {
+.contact__status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   max-width: 34ch;
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 11px;
   line-height: 1.5;
   opacity: 0.72;
+}
+
+.contact__status--sending,
+.contact__status--success {
+  color: var(--accent-readable);
+  opacity: 1;
+}
+
+.contact__status--error {
+  color: #c33127;
+  opacity: 1;
+}
+
+.contact__status-indicator {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.contact__status-indicator::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.contact__status--sending .contact__status-indicator {
+  border-right-color: transparent;
+  animation: contact-spin 800ms linear infinite;
+}
+
+.contact__status--sending .contact__status-indicator::before {
+  display: none;
+}
+
+.contact__status--success .contact__status-indicator {
+  border: 0;
+  font-size: 14px;
+}
+
+.contact__status--success .contact__status-indicator::before {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  content: "✓";
+}
+
+.contact__status--error .contact__status-indicator::before {
+  width: auto;
+  height: auto;
+  background: none;
+  content: "!";
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.contact__button-indicator {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__button-indicator--loading {
+  border: 1px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: contact-spin 800ms linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .contact__submit-row button {
@@ -1251,6 +1336,21 @@ a {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .contact__status {
+    max-width: 100%;
+  }
+
+  .contact__submit-row button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact__socials ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1258,6 +1358,11 @@ a {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+
+  .contact__status--sending .contact__status-indicator,
+  .contact__button-indicator--loading {
+    animation: none;
   }
 
   .projects__track {

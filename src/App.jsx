@@ -510,7 +510,11 @@ function App() {
               </ul>
             </div>
           </div>
-          <form className="contact__form" onSubmit={handleContactSubmit}>
+          <form
+            className="contact__form"
+            onSubmit={handleContactSubmit}
+            aria-busy={contactStatus === "sending"}
+          >
             <div className="contact__fields">
               <label className="contact__field" htmlFor="contact-name">
                 Name
@@ -559,7 +563,14 @@ function App() {
               </label>
             </div>
             <div className="contact__submit-row">
-              <p id="contact-form-note" role="status" aria-live="polite">
+              <p
+                id="contact-form-note"
+                className={`contact__status contact__status--${contactStatus}`}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <span className="contact__status-indicator" aria-hidden="true" />
                 {contactStatusMessage}
               </p>
               <button
@@ -568,7 +579,16 @@ function App() {
                 aria-describedby="contact-form-note"
               >
                 {contactStatus === "sending" ? "Sending..." : "Send message"}
-                <span aria-hidden="true">↗</span>
+                <span
+                  className={
+                    contactStatus === "sending"
+                      ? "contact__button-indicator contact__button-indicator--loading"
+                      : "contact__button-indicator"
+                  }
+                  aria-hidden="true"
+                >
+                  {contactStatus === "sending" ? "" : "↗"}
+                </span>
               </button>
             </div>
           </form>
